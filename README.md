@@ -84,6 +84,9 @@ workload sizes can be overridden with `PRISM_BENCHMARK_TRIANGLES`,
 `PRISM_BENCHMARK_CANVAS_PRIMITIVES`, `PRISM_BENCHMARK_PARTICLES` and
 `PRISM_BENCHMARK_SCENE_OBJECTS`.
 
+fatal engine errors are written to stderr as `error:` and `cause:` lines.
+colour is used only when stderr is a terminal.
+
 the shaders and the vendored sources each have their own target:
 
 ```sh
@@ -193,8 +196,8 @@ the compiled shaders are committed, so a checkout pulled in this way needs
 neither Slang nor a separate build step.
 
 releases are tagged with [CalVer](https://calver.org) as **YY.MM.DD**, e.g.
-**26.10.18**. only the **Prism** product is public; every module is re-exported
-through it, so **import Prism** is all you need.
+**26.10.18**. only the **Prism** product is public; every public engine module
+is re-exported through it, so **import Prism** is all you need.
 
 ## Repository layout
 
@@ -205,6 +208,7 @@ PrismFramework/
 │   ├── Math/  Input/  Time/  Window/  Audio/
 │   ├── Graphics/          # device, resources, Canvas2D, materials, post-processing
 │   ├── Events/  Scene/  UI/  Core/
+│   ├── Diagnostics/       # fatal error formatting
 │   └── Exports.swift      # the one public product: 'import Prism'
 ├── C/Sources/             # all non-Swift code (see C/README.md)
 │   ├── CSDL3/ CSDL3Image/ CFreetype/ CVulkan/  # pkg-config shims over the system libraries

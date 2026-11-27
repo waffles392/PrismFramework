@@ -173,6 +173,11 @@ let package: Package = Package(
         // MARK: engine modules
 
         .target(
+            name: "Diagnostics",
+            path: "Sources/Prism/Diagnostics"
+        ),
+
+        .target(
             name: "Math",
             path: "Sources/Prism/Math"
         ),
@@ -190,19 +195,19 @@ let package: Package = Package(
 
         .target(
             name: "Window",
-            dependencies: ["CSDL3"],
+            dependencies: ["CSDL3", "Diagnostics"],
             path: "Sources/Prism/Window"
         ),
 
         .target(
             name: "Audio",
-            dependencies: ["CSoloud"],
+            dependencies: ["CSoloud", "Diagnostics"],
             path: "Sources/Prism/Audio"
         ),
 
         .target(
             name: "Graphics",
-            dependencies: ["Math", "CSDL3", "CVulkan"],
+            dependencies: ["Math", "CSDL3", "CVulkan", "Diagnostics"],
             path: "Sources/Prism/Graphics",
             exclude: ["README.md"],
             resources: [.copy("Shaders")]
@@ -229,7 +234,7 @@ let package: Package = Package(
         .target(
             name: "Core",
             dependencies: [
-                "Graphics", "Scene", "Math", "Input", "Time",
+                "Diagnostics", "Graphics", "Scene", "Math", "Input", "Time",
                 "Window", "Audio", "UI", "Events",
             ],
             path: "Sources/Prism/Core"
@@ -244,7 +249,7 @@ let package: Package = Package(
             ],
             path: "Sources/Prism",
             exclude: [
-                "Audio", "Core", "Events", "Graphics",
+                "Audio", "Core", "Diagnostics", "Events", "Graphics",
                 "Input", "Math", "Scene", "Time", "UI", "Window",
             ],
             sources: ["Exports.swift"]
@@ -253,7 +258,7 @@ let package: Package = Package(
         // MARK: tests
         .testTarget(
             name: "PrismTests",
-            dependencies: ["Prism", "Core", "Input", "Time", "Window", "Audio", "Math", "Graphics", "UI", "Events"],
+            dependencies: ["Prism", "Core", "Diagnostics", "Input", "Time", "Window", "Audio", "Math", "Graphics", "UI", "Events"],
             path: "Tests/PrismTests",
             resources: [.copy("Resources")]
         ),
