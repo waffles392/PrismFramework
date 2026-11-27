@@ -75,7 +75,7 @@ driver, window size, and frame count.
 | `PRISM_BENCHMARK=1` | AXB parse/triangulate, WAV decode/stream, CPU particle and scene updates, and a tiny GPU device + clear/present smoke test |
 | `PRISM_BENCHMARK_GPU=1` | conservative GPU workloads: ~5k non-overlapping triangles, ~2k canvas primitives, and a small AXB mesh upload |
 
-**make benchmark** forces only launches tests with `PRISM_BENCHMARK` variable. **make benchmark-gpu** adds `PRISM_BENCHMARK_GPU`. GPU runs open a visible 640x360 window, keep vsync on, pump SDL events
+**make benchmark** enables only the first gate. **make benchmark-gpu** adds the second. GPU runs open a visible 640x360 window, keep vsync on, pump SDL events
 every frame (close the window to stop), cap runs at 30 frames, and abort if the
 device becomes unavailable. every workload is conservative by design.
 
@@ -110,6 +110,8 @@ for MSVC. install these once:
 - [Swift 6.2 or newer for Windows](https://www.swift.org/install/windows/)
 - **Visual Studio 2022** with the **Desktop development with C++** workload
 - **Git for Windows** (only needed if the script has to fetch vcpkg)
+- a GPU with a current vendor driver that supports Vulkan 1.3 (vcpkg provides
+  only the headers; the LunarG SDK is optional)
 
 then, from a normal PowerShell prompt in the repository:
 
@@ -118,7 +120,12 @@ then, from a normal PowerShell prompt in the repository:
 .\Scripts\build.ps1 -Test    # build and run the tests
 ```
 
-`Scripts\build.cmd` runs the same script from `cmd.exe`.
+`Scripts\build.cmd` runs the same script from `cmd.exe`. if PowerShell blocks
+the script with an execution-policy error, use the `.cmd` wrapper or run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Scripts\build.ps1
+```
 
 the script does the setup that used to be manual:
 
@@ -146,8 +153,25 @@ to launch an executable afterwards, add `vcpkg_installed\x64-windows\bin` to
 x64-windows`, but the script remains the supported path: it handles the MSVC
 environment and the `pkg-config` naming trap for you.
 
-the **Makefile** is Unix-flavoured; on Windows use `Scripts\build.ps1` or plain
-`swift build` from a developer prompt. the Python scripts work from any shell.
+to run the benchmarks on Windows, set the gates before the script:
+
+```powershell
+$env:PRISM_BENCHMARK = "1"
+$env:PRISM_BENCHMARK_GPU = "1"
+.\Scripts\build.ps1 -Test
+```
+
+the GPU benchmark opens a visible window and needs the Vulkan 1.3 device above.
+
+vcpkg and the MSVC/CMake toolchain do not support non-ASCII paths. if your
+Windows profile contains Cyrillic or other non-ASCII characters, clone the repo
+to `C:\dev\PrismFramework` and set `VCPKG_ROOT` to an ASCII path such as
+`C:\vcpkg`, or build from a local account whose profile path is ASCII. do not
+rename an existing profile folder.
+
+the **Makefile** is Unix-flavoured; on Windows use `Scripts\build.ps1`. plain
+`swift build` only works if you have already configured pkg-config and the
+vcpkg paths yourself. the Python scripts work from any shell.
 
 ## Using Prism in another package
 
