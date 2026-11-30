@@ -1,3 +1,11 @@
+# Important
+
+this repository was archived mainly because I DO NOT want Prism to look like this.
+
+this version is clumsy, has many problems and critical architectural issues. that's mainly because I’m stupid and, instead of thinking things through, I sometimes just let AI do whatever it wants, with no safeguards to stop it from generating bad code.
+
+I’ll most likely rewrite it. there will be significantly less AI-generated code (there will still be some, though), but I’ll run many more tests and properly review the code before deciding whether it’s good enough to be committed.
+
 # Prism
 
 a framework for making 2D games in Swift, on top of SDL3's GPU API.
